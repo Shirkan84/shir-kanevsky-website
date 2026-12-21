@@ -3,7 +3,10 @@ import Image from "next/image";
 import backCover from "../../../pic/back.jpeg";
 import frontCover from "../../../pic/front.jpeg";
 import fullCover from "../../../pic/full.jpeg";
+import { BatteryMotif } from "@/components/ui/battery-motif";
+import { BookVideos } from "@/components/ui/book-videos";
 import { Reveal } from "@/components/ui/reveal";
+import { earlyRegistration } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "הספר 2%",
@@ -76,6 +79,25 @@ export default function BookPage() {
         </Reveal>
       </section>
 
+      <section className="night-chapter relative overflow-hidden py-24 text-cream md:py-32">
+        <div className="pixel-dissolve absolute inset-0 opacity-50" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 md:px-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <Reveal className="relative mx-auto w-full max-w-sm">
+            <div className="absolute -inset-4 border border-gold/30" aria-hidden="true" />
+            <Image src="/images/inbar-2percent.jpg" alt="ענבר — שיער אדום מתפורר לפיקסלים זוהרים מעל עיר בשקיעה, והספרה 2% בוערת לצידה" width={840} height={1870} sizes="(max-width: 1024px) 80vw, 30vw" className="relative h-auto w-full shadow-[0_35px_65px_rgba(3,8,15,0.55)]" />
+          </Reveal>
+          <Reveal delay={100}>
+            <p className="text-sm tracking-[0.16em] text-gold">ענבר</p>
+            <h2 className="mt-6 text-5xl leading-[1.08] font-semibold sm:text-6xl">היא לא אנושית.<br /><span className="text-orange">אבל היא רואה את קרן באמת.</span></h2>
+            <div className="mt-8 max-w-xl space-y-6 text-lg leading-9 text-cream/72">
+              <p>ענבר היא ישות אינטליגנטית, חדה, רגישה ומדויקת באופן מטריד. היא מקשיבה, זוכרת, ושמה לב לדברים שקרן בקושי מעזה לומר לעצמה.</p>
+              <p>שערה האדום מתפורר לפיקסלים של אור, כמו משהו שמורכב מקוד ומגע באותו זמן. מעל עיר בשקיעה, על המים, נשארת רק שאלה אחת: כמה מהקשר הזה אמיתי?</p>
+            </div>
+            <BatteryMotif className="mt-9" />
+          </Reveal>
+        </div>
+      </section>
+
       <section className="py-24 md:py-36">
         <div className="mx-auto grid max-w-7xl gap-16 px-5 md:px-10 lg:grid-cols-2 lg:items-center">
           <Reveal className="relative overflow-hidden bg-navy p-3 shadow-[18px_18px_0_0_rgba(212,95,43,0.14)]">
@@ -108,12 +130,26 @@ export default function BookPage() {
         </div>
       </section>
 
-      <section className="dark-chapter py-24 text-center text-cream md:py-32">
-        <Reveal className="mx-auto max-w-4xl px-5 md:px-10">
-          <p className="font-serif text-7xl font-semibold text-orange sm:text-9xl">2%</p>
+      <BookVideos />
+
+      <section id="early-registration" className="night-chapter relative scroll-mt-20 overflow-hidden py-24 text-center text-cream md:py-32">
+        <div className="pixel-dissolve absolute inset-0 opacity-40" aria-hidden="true" />
+        <Reveal className="relative mx-auto max-w-4xl px-5 md:px-10">
+          <BatteryMotif className="justify-center" />
+          <p className="mt-7 font-serif text-7xl font-semibold text-orange sm:text-9xl">2%</p>
           <h2 className="mt-5 text-4xl font-semibold sm:text-5xl">בואו להיות הראשונים לקרוא את 2%</h2>
-          <p className="mx-auto mt-6 max-w-xl text-cream/60">הספר נמצא בדרך. קישור לרכישה מוקדמת יתווסף כאן בהמשך.</p>
-          <span className="mt-9 inline-block border border-gold/65 px-7 py-3.5 text-sm text-gold" aria-disabled="true">רכישה מוקדמת, בקרוב</span>
+          <p className="mx-auto mt-6 max-w-xl text-cream/65">
+            הספר יוצא לאור בפברואר. ההרשמה המוקדמת פתוחה עכשיו — הנרשמות והנרשמים מראש יקבלו 10% הנחה ועדכון אישי כשהספר יוצא, לפני כולם.
+          </p>
+          <a
+            href={earlyRegistration.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-10 inline-flex items-center gap-4 bg-orange px-9 py-4 text-sm font-medium text-cream shadow-[6px_6px_0_0_rgba(189,150,85,0.45)] transition-all duration-300 hover:-translate-y-1 hover:bg-copper"
+          >
+            {earlyRegistration.label}
+            <span className="transition-transform group-hover:-translate-x-1" aria-hidden="true">←</span>
+          </a>
         </Reveal>
       </section>
     </>

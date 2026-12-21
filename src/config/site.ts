@@ -4,6 +4,11 @@ export const siteConfig = {
   email: "shir.kanevsky@gmail.com",
 };
 
+export const earlyRegistration = {
+  href: "https://docs.google.com/forms/d/e/1FAIpQLSeKNjug2cJG5d1PO-HXNAVLlRueVfSbfpAX8ZV9YWT9deSB3A/viewform",
+  label: "להרשמה מוקדמת ל-2%",
+};
+
 export const storyClub = {
   name: "StoryClub",
   description: "ספרייה דיגיטלית עצמאית שיצרתי לסיפורים, כתיבה והשראה.",

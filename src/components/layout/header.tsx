@@ -30,7 +30,7 @@ export function Header() {
               return (
                 <li key={item.href}>
                   <Link
-                    className={`relative py-2 transition-colors duration-300 after:absolute after:bottom-0 after:right-0 after:h-px after:bg-orange after:transition-all after:duration-300 hover:text-plum hover:after:w-full ${isActive ? "text-plum after:w-full" : "after:w-0"}`}
+                    className={`relative inline-flex min-h-11 items-center py-2 transition-colors duration-300 after:absolute after:bottom-1 after:right-0 after:h-px after:bg-orange after:transition-all after:duration-300 hover:text-plum hover:after:w-full ${isActive ? "text-plum after:w-full" : "after:w-0"}`}
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                   >

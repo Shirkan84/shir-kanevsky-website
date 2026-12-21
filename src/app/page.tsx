@@ -1,10 +1,17 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import backCover from "../../pic/back.jpeg";
 import frontCover from "../../pic/front.jpeg";
 import shirkanPortrait from "../../pic/shirkan-author-v2.jpeg";
+import { BatteryMotif } from "@/components/ui/battery-motif";
+import { BookVideos } from "@/components/ui/book-videos";
 import { Reveal } from "@/components/ui/reveal";
 import { siteConfig } from "@/config/site";
+
+export const metadata: Metadata = {
+  description: "האתר של שיר קנבסקי: הרומן 2%, הרצאות על כתיבה ו-AI, וליווי כתיבה אישי.",
+};
 
 const lectures = [
   "מהרעיון לספר: ליצור לפני שמרגישים מוכנים",
@@ -34,13 +41,13 @@ export default function Home() {
               <Link href="/book" className="group inline-flex items-center gap-4 bg-orange px-8 py-4 text-sm font-medium text-cream shadow-[6px_6px_0_0_#4a253d] transition-all duration-300 hover:-translate-y-1 hover:bg-copper hover:shadow-[9px_9px_0_0_#4a253d]">
                 לספר 2% <span className="transition-transform group-hover:-translate-x-1" aria-hidden="true">←</span>
               </Link>
-              <Link href="/about" className="group relative py-2 text-sm text-plum after:absolute after:bottom-0 after:right-0 after:h-px after:w-full after:origin-right after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-50">
+              <Link href="/about" className="group relative inline-flex min-h-11 items-center py-2 text-sm text-plum after:absolute after:bottom-1 after:right-0 after:h-px after:w-full after:origin-right after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-50">
                 להכיר אותי
               </Link>
             </div>
           </Reveal>
 
-          <Reveal delay={120} className="group relative z-10 mx-auto h-[35rem] w-full max-w-xl sm:h-[43rem] lg:-left-10 lg:h-[46rem]">
+          <Reveal delay={120} className="group relative z-10 mx-auto h-[28rem] w-full max-w-xl sm:h-[43rem] lg:-left-10 lg:h-[46rem]">
             <div className="absolute inset-y-8 left-0 w-[88%] bg-plum" aria-hidden="true" />
             <div className="absolute bottom-0 right-0 h-[92%] w-[82%] overflow-hidden shadow-[0_35px_75px_rgba(53,45,47,0.25)]">
               <Image src={shirkanPortrait} alt="שיר קנבסקי" fill priority sizes="(max-width: 1024px) 82vw, 36vw" className="image-zoom object-cover object-top" />
@@ -56,7 +63,8 @@ export default function Home() {
         <p className="absolute bottom-8 right-5 hidden origin-right rotate-90 text-[0.65rem] tracking-[0.3em] text-plum/45 xl:block" aria-hidden="true">STORIES / PEOPLE / TECHNOLOGY</p>
       </section>
 
-      <section id="book-feature" className="relative scroll-mt-20 overflow-hidden bg-plum py-24 text-cream md:py-36">
+      <section id="book-feature" className="night-chapter relative scroll-mt-20 overflow-hidden py-24 text-cream md:py-36">
+        <div className="pixel-dissolve absolute inset-0 opacity-50" aria-hidden="true" />
         <div className="absolute -left-10 top-1/2 -translate-y-1/2 font-serif text-[18rem] leading-none font-semibold text-cream/[0.035] sm:text-[28rem]" aria-hidden="true">2%</div>
         <div className="absolute inset-x-0 bottom-0 h-px bg-gold/35" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl gap-16 px-5 md:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
@@ -68,19 +76,29 @@ export default function Home() {
             <span className="absolute -right-10 top-16 h-px w-20 bg-orange" aria-hidden="true" />
           </Reveal>
           <Reveal delay={100} className="lg:-translate-y-8">
-            <p className="text-sm tracking-[0.18em] text-gold">01 / הספר</p>
+            <div className="flex flex-wrap items-center gap-5">
+              <p className="text-sm tracking-[0.18em] text-gold">01 / הספר</p>
+              <BatteryMotif />
+            </div>
             <p className="mt-5 font-serif text-[8rem] leading-[0.8] font-semibold text-orange sm:text-[12rem]">2%</p>
             <h2 className="mt-8 max-w-2xl text-4xl leading-tight font-semibold sm:text-6xl">בואו להיות הראשונים לקרוא את הספר</h2>
             <p className="mt-7 max-w-xl text-lg leading-8 text-cream/68">
               רומן על קשר בלתי אפשרי, על אינטימיות בעידן של בינה מלאכותית, ועל השאלה אם רגש נעשה פחות אמיתי כשהצד השני אינו אנושי.
             </p>
-            <Link href="/book" className="group mt-10 inline-flex items-center gap-4 text-sm text-gold transition-colors hover:text-cream">
-              <span className="h-px w-12 bg-orange transition-all duration-300 group-hover:w-20" aria-hidden="true" />
-              להיכנס לעולם של 2%
-            </Link>
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+              <Link href="/book" className="group inline-flex min-h-11 items-center gap-4 text-sm text-gold transition-colors hover:text-cream">
+                <span className="h-px w-12 bg-orange transition-all duration-300 group-hover:w-20" aria-hidden="true" />
+                להיכנס לעולם של 2%
+              </Link>
+              <Link href="/book#early-registration" className="inline-flex items-center gap-3 bg-orange px-7 py-3.5 text-sm font-medium text-cream shadow-[6px_6px_0_0_rgba(189,150,85,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-copper">
+                לפרטים ולהרשמה מוקדמת
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>
+
+      <BookVideos />
 
       <section id="about-feature" className="relative scroll-mt-20 overflow-hidden bg-paper py-24 md:py-36">
         <div className="mx-auto grid max-w-7xl gap-0 px-5 md:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">

@@ -4,7 +4,10 @@ import { Reveal } from "@/components/ui/reveal";
 import { ExternalLinkIcon, SocialLinks } from "@/components/ui/social-links";
 import { siteConfig, storyClub } from "@/config/site";
 
-export const metadata: Metadata = { title: "יצירת קשר" };
+export const metadata: Metadata = {
+  title: "יצירת קשר",
+  description: "לכתוב לשיר קנבסקי על הספר 2%, הזמנת הרצאות, ליווי כתיבה ושיתופי פעולה יצירתיים.",
+};
 
 export default function ContactPage() {
   return (

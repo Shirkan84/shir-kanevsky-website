@@ -11,6 +11,10 @@ import { earlyRegistration } from "@/config/site";
 export const metadata: Metadata = {
   title: "הספר 2%",
   description: "2%: רומן על אינטימיות, בדידות והקשר שבין אדם לבינה מלאכותית.",
+  alternates: {
+    canonical: "/book",
+    languages: { he: "/book", en: "/en/book" },
+  },
 };
 
 export default function BookPage() {

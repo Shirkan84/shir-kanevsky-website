@@ -41,3 +41,55 @@ export const navigation = [
   { href: "/about", label: "אודות" },
   { href: "/contact", label: "יצירת קשר" },
 ] as const;
+
+export const siteConfigEn = {
+  name: "Shir Kanevsky",
+  description: "Writing, lectures, creation and artificial intelligence",
+  email: siteConfig.email,
+};
+
+export const earlyRegistrationEn = {
+  href: earlyRegistration.href,
+  label: "Register early for 2%",
+  note: "(registration form in Hebrew)",
+};
+
+export const storyClubEn = {
+  name: "StoryClub",
+  description: "An independent digital library I created for stories, writing and inspiration.",
+  href: storyClub.href,
+};
+
+export const navigationEn = [
+  { href: "/en", label: "Home" },
+  { href: "/en/book", label: "The Book 2%" },
+  { href: "/en/lectures", label: "Lectures" },
+  { href: "/en/writing-guidance", label: "Writing Guidance" },
+  { href: "/en/about", label: "About" },
+  { href: "/en/contact", label: "Contact" },
+] as const;
+
+export const footerNavigationEn = [
+  { href: "/en/about", label: "About" },
+  { href: "/en/book", label: "The Book 2%" },
+  { href: "/en/lectures", label: "Lectures" },
+  { href: "/en/writing-guidance", label: "Writing Guidance" },
+  { href: "/en/contact", label: "Contact" },
+] as const;
+
+/** Maps a Hebrew path to its English twin and back ("/book" <-> "/en/book", "/" <-> "/en"). */
+export function toEnglishPath(pathname: string): string {
+  if (pathname === "/") return "/en";
+  if (pathname === "/en" || pathname.startsWith("/en/")) return pathname;
+  return `/en${pathname}`;
+}
+
+export function toHebrewPath(pathname: string): string {
+  if (pathname === "/en") return "/";
+  if (pathname.startsWith("/en/")) return pathname.slice(3);
+  return pathname;
+}
+
+export function isEnglishPath(pathname: string | null): boolean {
+  return pathname === "/en" || (pathname?.startsWith("/en/") ?? false);
+}

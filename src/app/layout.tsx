@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Frank_Ruhl_Libre, Heebo } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { SkipLink } from "@/components/layout/skip-link";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -59,12 +60,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="he" dir="rtl">
       <body className={`${sans.variable} ${serif.variable} flex min-h-screen flex-col antialiased`}>
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:right-4 focus:top-4 focus:z-[100] focus:bg-orange focus:px-5 focus:py-3 focus:text-cream"
-        >
-          דלגו לתוכן
-        </a>
+        <SkipLink />
         <Header />
         <main id="main-content" className="flex-1">{children}</main>
         <Footer />

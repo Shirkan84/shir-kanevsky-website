@@ -11,6 +11,10 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   description: "האתר של שיר קנבסקי: הרומן 2%, הרצאות על כתיבה ו-AI, וליווי כתיבה אישי.",
+  alternates: {
+    canonical: "/",
+    languages: { he: "/", en: "/en" },
+  },
 };
 
 const lectures = [
